@@ -3,3 +3,7 @@
 Thumbs.db
 
 _metadata/
+
+*.bak
+*.bak2
+icons_bak/
