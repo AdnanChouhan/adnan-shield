@@ -1,110 +1,2018 @@
 [
-  {
-    "id": 1,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||doubleclick.net^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
+    {
+        "id":  1,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||doubleclick.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  2,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||googlesyndication.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  3,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||googleadservices.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  4,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adnxs.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  5,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||rubiconproject.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  6,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||pubmatic.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  7,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||criteo.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  8,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||taboola.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  9,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||outbrain.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  10,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||youtube.com/api/stats/ads^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  11,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||youtube.com/pagead/*",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping"
+                                            ]
+                      }
+    },
+    {
+        "id":  100,
+        "priority":  2,
+        "action":  {
+                       "type":  "allow"
+                   },
+        "condition":  {
+                          "urlFilter":  "||googlevideo.com^",
+                          "resourceTypes":  [
+                                                "media",
+                                                "xmlhttprequest"
+                                            ]
+                      }
+    },
+    {
+        "id":  200,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||amazon-adsystem.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  201,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adsrvr.org^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  202,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||advertising.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  203,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||openx.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  204,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||casalemedia.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  205,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||indexww.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  206,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||smartadserver.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  207,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adform.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  208,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||media.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  209,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||33across.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  210,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||sharethrough.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  211,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||triplelift.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  212,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||yieldmo.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  213,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||teads.tv^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  214,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||gumgum.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  215,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||lijit.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  216,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||sovrn.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  217,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||bidswitch.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  218,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||contextweb.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  219,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adtechus.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  220,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adroll.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  221,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||2mdn.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  222,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||serving-sys.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  223,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||zedo.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  224,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||undertone.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  225,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||spotxchange.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  226,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||springserve.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  227,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||stickyadstv.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  228,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adsafeprotected.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  229,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||moatads.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  230,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||doubleverify.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  231,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||imasdk.googleapis.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  232,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||ads.yahoo.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  233,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||yieldlab.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  234,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||improvedigital.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  235,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||rhythmone.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  236,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||tremorhub.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  237,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adcolony.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  238,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||inmobi.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  239,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||smaato.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  240,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||mgid.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  241,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||revcontent.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  242,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||zemanta.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  243,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adskeeper.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  244,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||content.ad^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  245,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||plista.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  246,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||nativo.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  247,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adblade.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  248,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||bidvertiser.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  249,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||clickbooth.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  250,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||infolinks.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  251,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||kontera.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  252,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||yllix.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  253,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||ero-advertising.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  254,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adk2x.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  255,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||popads.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  256,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||popcash.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  257,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||propellerads.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  258,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||propellerclick.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  259,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||exoclick.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  260,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||exosrv.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  261,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||juicyads.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  262,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adcash.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  263,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||clickadu.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  264,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||hilltopads.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  265,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adsterra.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  266,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||highperformanceformat.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  267,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||trafficjunky.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  268,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||trafficstars.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  269,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||richpush.co^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  270,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||pushwhy.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  271,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||onclickads.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  272,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||onclkds.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  273,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||ad-maven.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  274,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||admaven.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  275,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adspyglass.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  276,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||monetag.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  277,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||a-ads.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  278,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||profitablegatecpm.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  279,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||displayvertising.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  280,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||scorecardresearch.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  281,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||quantserve.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  282,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||bluekai.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  283,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||krxd.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  284,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||demdex.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  285,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||everesttech.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  286,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||rlcdn.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  287,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||agkn.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  288,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||hotjar.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  289,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||mouseflow.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  290,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||crazyegg.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  291,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||fullstory.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  292,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||mixpanel.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  293,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||branch.io^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  294,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||adjust.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  295,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||appsflyer.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  296,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||chartbeat.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  297,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||newrelic-nr-data.com^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  298,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||omtrdc.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  299,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||2o7.net^",
+                          "resourceTypes":  [
+                                                "script",
+                                                "image",
+                                                "xmlhttprequest",
+                                                "sub_frame",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
+    },
+    {
+        "id":  300,
+        "priority":  1,
+        "action":  {
+                       "type":  "block"
+                   },
+        "condition":  {
+                          "urlFilter":  "||youtube.com/youtubei/v1/player/ad_break*",
+                          "resourceTypes":  [
+                                                "xmlhttprequest",
+                                                "ping",
+                                                "other"
+                                            ]
+                      }
     }
-  },
-  {
-    "id": 2,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||googlesyndication.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 3,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||googleadservices.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 4,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||adnxs.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 5,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||rubiconproject.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 6,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||pubmatic.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 7,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||criteo.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 8,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||taboola.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 9,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||outbrain.com^",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 10,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||youtube.com/api/stats/ads^",
-      "resourceTypes": ["xmlhttprequest", "ping", "image"]
-    }
-  },
-  {
-    "id": 11,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "||youtube.com/pagead/*",
-      "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame"]
-    }
-  },
-  {
-    "id": 100,
-    "priority": 2,
-    "action": { "type": "allow" },
-    "condition": {
-      "urlFilter": "||googlevideo.com^",
-      "resourceTypes": ["media", "xmlhttprequest"]
-    }
-  }
 ]

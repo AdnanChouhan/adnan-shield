@@ -1,67 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <style>
-    body {
-      width: 240px;
-      margin: 0;
-      padding: 14px;
-      font-family: "Segoe UI", sans-serif;
-      background: #121622;
-      color: #f8fafc;
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #facc15;
-    }
-    .badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-    }
-    .domain {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 12px;
-      word-break: break-all;
-    }
-    button {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #38bdf8;
-      border-radius: 6px;
-      background: #1e293b;
-      color: #f8fafc;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #273549;
-    }
-    button.paused {
-      border-color: #facc15;
-      color: #facc15;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Adnan Shield</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 320px; padding: 18px;
+    background: #ffffff; color: #0f172a;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  h1 { margin: 0; font-size: 17px; color: #1d4ed8; letter-spacing: 0.2px; }
+  .ver { font-size: 11px; color: #64748b; background: #eff6ff; padding: 2px 8px; border-radius: 999px; }
+  .host { margin: 6px 0 0; font-size: 12px; color: #64748b; word-break: break-all; }
+
+  .hero { text-align: center; padding: 18px 0 14px; }
+  .power {
+    width: 92px; height: 92px; border-radius: 50%; border: 0; cursor: pointer;
+    background: #2563eb; color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+    transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+  }
+  .power:hover { transform: scale(1.04); }
+  .power:active { transform: scale(0.97); }
+  .power.off { background: #cbd5e1; color: #64748b; box-shadow: none; }
+  .state { margin-top: 12px; font-size: 15px; font-weight: 700; color: #1d4ed8; }
+  .state.off { color: #64748b; }
+  .sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+  .stats { display: flex; gap: 10px; margin-bottom: 14px; }
+  .card {
+    flex: 1; padding: 12px 8px; text-align: center;
+    background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px;
+  }
+  .num { font-size: 26px; font-weight: 800; color: #2563eb; line-height: 1.1; }
+  .lbl { font-size: 11px; color: #64748b; margin-top: 3px; }
+
+  .pause {
+    width: 100%; padding: 10px; border-radius: 10px; cursor: pointer;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    font-size: 13px; font-weight: 700; transition: background 0.15s;
+  }
+  .pause:hover { background: #dbeafe; }
+  .pause.resume { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .pause:disabled { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; cursor: not-allowed; }
+
+  .settings { margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+  .settings h2 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; }
+  .row .t { font-size: 13px; font-weight: 600; }
+  .row .d { font-size: 11px; color: #64748b; margin-top: 1px; }
+
+  .switch { position: relative; width: 40px; height: 22px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .slider:before {
+    content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+    background: #ffffff; border-radius: 50%; transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .switch input:checked + .slider { background: #2563eb; }
+  .switch input:checked + .slider:before { transform: translateX(18px); }
+  .note { margin-top: 8px; font-size: 10.5px; color: #94a3b8; text-align: center; }
+</style>
 </head>
 <body>
-  <div class="header">
-    <span class="title">Adnan Shield</span>
-    <span class="badge" id="status">Active</span>
+  <div class="top">
+    <h1>Adnan Shield</h1>
+    <span class="ver">v1.3.0</span>
   </div>
-  <div class="domain" id="domain">Loading site...</div>
-  <button id="toggleBtn">Pause on this site</button>
+  <div class="host" id="host">Loading...</div>
+
+  <div class="hero">
+    <button class="power" id="power" title="Turn protection on or off">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M12 3v9"></path>
+        <path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path>
+      </svg>
+    </button>
+    <div class="state" id="state">Protection on</div>
+    <div class="sub" id="sub">Blocking ads and trackers</div>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="num" id="blocked">0</div><div class="lbl">Blocked on this tab</div></div>
+    <div class="card"><div class="num" id="rules">0</div><div class="lbl">Active rules</div></div>
+  </div>
+
+  <button class="pause" id="pause" disabled>Loading...</button>
+
+  <div class="settings">
+    <h2>Settings</h2>
+    <div class="row">
+      <div><div class="t">YouTube ad skipper</div><div class="d">Auto-skip and mute video ads</div></div>
+      <label class="switch"><input type="checkbox" id="ytMode"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div><div class="t">Hide page ads</div><div class="d">Remove ad boxes and banners</div></div>
+      <label class="switch"><input type="checkbox" id="cosmetic"><span class="slider"></span></label>
+    </div>
+    <div class="note">Reload a page after changing settings</div>
+  </div>
   <script src="popup.js"></script>
 </body>
 </html>

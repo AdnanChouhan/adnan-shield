@@ -1,0 +1,102 @@
+(function () {
+  'use strict';
+
+  var tab = null;
+  var host = '';
+  var pausedRuleIds = [];
+
+  function $(id) { return document.getElementById(id); }
+
+  function matchesHost(rule) {
+    if (!rule || !rule.action || rule.action.type !== 'allowAllRequests') { return false; }
+    var c = rule.condition || {};
+    if (c.requestDomains && c.requestDomains.indexOf(host) !== -1) { return true; }
+    if (c.urlFilter && c.urlFilter.indexOf(host) !== -1) { return true; }
+    if (c.regexFilter && c.regexFilter.indexOf(host.replace(/\./g, '\\.')) !== -1) { return true; }
+    return false;
+  }
+
+  async function loadPauseState() {
+    var rules = await chrome.declarativeNetRequest.getDynamicRules();
+    pausedRuleIds = rules.filter(matchesHost).map(function (r) { return r.id; });
+    return rules;
+  }
+
+  function render() {
+    var paused = pausedRuleIds.length > 0;
+    var status = $('status');
+    status.textContent = paused ? 'Paused on this site' : 'Active';
+    status.className = paused ? 'status paused' : 'status';
+    $('toggle').textContent = paused ? 'Resume protection' : 'Pause on this site';
+    $('toggle').disabled = false;
+  }
+
+  async function refreshBlocked() {
+    if (!tab) { return; }
+    try {
+      var text = await chrome.action.getBadgeText({ tabId: tab.id });
+      var n = parseInt(text, 10);
+      $('blocked').textContent = isNaN(n) ? '0' : String(n);
+    } catch (e) {
+      $('blocked').textContent = '0';
+    }
+  }
+
+  async function loadRuleCount() {
+    try {
+      var res = await fetch(chrome.runtime.getURL('rules.json'));
+      var list = await res.json();
+      $('rules').textContent = String(list.length);
+    } catch (e) {
+      $('rules').textContent = '?';
+    }
+  }
+
+  async function toggle() {
+    $('toggle').disabled = true;
+    var rules = await chrome.declarativeNetRequest.getDynamicRules();
+    if (pausedRuleIds.length > 0) {
+      await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: pausedRuleIds });
+    } else {
+      var maxId = 1000;
+      rules.forEach(function (r) { if (r.id >= maxId) { maxId = r.id + 1; } });
+      await chrome.declarativeNetRequest.updateDynamicRules({
+        addRules: [{
+          id: maxId,
+          priority: 10,
+          action: { type: 'allowAllRequests' },
+          condition: { requestDomains: [host], resourceTypes: ['main_frame', 'sub_frame'] }
+        }]
+      });
+    }
+    await chrome.tabs.reload(tab.id);
+    window.close();
+  }
+
+  async function init() {
+    loadRuleCount();
+    var tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+    tab = tabs[0];
+    var url = null;
+    try { url = new URL(tab.url); } catch (e) {}
+
+    if (!url || (url.protocol !== 'http:' && url.protocol !== 'https:')) {
+      $('host').textContent = 'Not available on this page';
+      $('status').textContent = 'Inactive';
+      $('toggle').textContent = 'Not available here';
+      $('toggle').disabled = true;
+      return;
+    }
+
+    host = url.hostname.replace(/^www\./, '');
+    $('host').textContent = host;
+
+    await loadPauseState();
+    render();
+    refreshBlocked();
+    setInterval(refreshBlocked, 1000);
+    $('toggle').addEventListener('click', toggle);
+  }
+
+  init();
+})();

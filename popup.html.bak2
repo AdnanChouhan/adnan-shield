@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adnan Shield</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 300px; padding: 16px;
+    background: #121622; color: #e5e7eb;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  h1 { margin: 0 0 2px; font-size: 18px; color: #facc15; }
+  .host { font-size: 12px; color: #94a3b8; word-break: break-all; margin-bottom: 12px; }
+  .status {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; margin-bottom: 14px;
+    background: rgba(56,189,248,0.15); color: #38bdf8;
+  }
+  .status.paused { background: rgba(250,204,21,0.15); color: #facc15; }
+  .stats { display: flex; gap: 10px; margin-bottom: 14px; }
+  .card {
+    flex: 1; padding: 10px; border-radius: 10px;
+    background: #1b2133; border: 1px solid #263049; text-align: center;
+  }
+  .num { font-size: 24px; font-weight: 700; color: #38bdf8; }
+  .card.gold .num { color: #facc15; }
+  .lbl { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  button {
+    width: 100%; padding: 10px; border: 0; border-radius: 8px;
+    background: #facc15; color: #121622; font-size: 14px; font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { background: #fde047; }
+  button:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+  .foot { margin-top: 10px; font-size: 10px; color: #64748b; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>Adnan Shield</h1>
+  <div class="host" id="host">Loading...</div>
+  <div class="status" id="status">Active</div>
+  <div class="stats">
+    <div class="card"><div class="num" id="blocked">0</div><div class="lbl">Blocked on this tab</div></div>
+    <div class="card gold"><div class="num" id="rules">0</div><div class="lbl">Active rules</div></div>
+  </div>
+  <button id="toggle" disabled>Loading...</button>
+  <div class="foot">v1.3.0</div>
+  <script src="popup.js"></script>
+</body>
+</html>
