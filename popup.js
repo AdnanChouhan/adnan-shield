@@ -1,162 +1,191 @@
 (function () {
   'use strict';
 
-  var DEFAULTS = { shieldEnabled: true, ytMode: true, cosmetic: true };
   var tab = null;
   var host = '';
   var isWeb = false;
-  var pausedRuleIds = [];
-  var settings = {};
-  var ruleTotal = 0;
+  var settings = null;
+  var blocked = 0;
+  var embedded = window.top !== window; // true inside the floating panel
 
   function $(id) { return document.getElementById(id); }
 
-  function matchesHost(rule) {
-    if (!rule || !rule.action || rule.action.type !== 'allowAllRequests') { return false; }
-    var c = rule.condition || {};
-    if (c.requestDomains && c.requestDomains.indexOf(host) !== -1) { return true; }
-    if (c.urlFilter && c.urlFilter.indexOf(host) !== -1) { return true; }
-    if (c.regexFilter && c.regexFilter.indexOf(host.replace(/\./g, '\\.')) !== -1) { return true; }
-    return false;
+  function pausedHere() {
+    return isWeb ? AdnanShield.pausedEntriesFor(host, settings.pausedSites) : [];
+  }
+
+  function showError(text) {
+    $('error').textContent = text || '';
+    $('error').hidden = !text;
+  }
+
+  function summaryText(on, paused) {
+    if (!on) { return 'Nothing is being blocked'; }
+    if (!isWeb) { return 'Chrome does not allow blocking on this page'; }
+    if (paused) { return 'Paused on this site'; }
+    if (blocked === 0) { return 'Nothing blocked on this page yet'; }
+    return blocked + (blocked === 1 ? ' ad or tracker blocked' : ' ads and trackers blocked');
   }
 
   function render() {
     var on = settings.shieldEnabled;
-    $('power').className = on ? 'power' : 'power off';
-    $('state').className = on ? 'state' : 'state off';
+    var paused = pausedHere();
+
+    document.body.classList.toggle('idle', !on || paused.length > 0);
+    $('power').setAttribute('aria-checked', String(on));
     $('state').textContent = on ? 'Protection on' : 'Protection off';
-    $('sub').textContent = on ? 'Blocking ads and trackers' : 'Nothing is being blocked';
-    $('rules').textContent = on ? String(ruleTotal) : '0';
+    $('summary').textContent = summaryText(on, paused.length > 0);
 
     var pause = $('pause');
-    if (!isWeb) {
-      pause.textContent = 'Not available on this page';
-      pause.className = 'pause';
-      pause.disabled = true;
-    } else if (!on) {
-      pause.textContent = 'Turn protection on first';
-      pause.className = 'pause';
-      pause.disabled = true;
-    } else if (pausedRuleIds.length > 0) {
-      pause.textContent = 'Resume on this site';
-      pause.className = 'pause resume';
-      pause.disabled = false;
-    } else {
-      pause.textContent = 'Pause on this site';
-      pause.className = 'pause';
-      pause.disabled = false;
-    }
+    pause.hidden = !isWeb || !on;
+    pause.disabled = false;
+    pause.textContent = paused.length ? 'Resume on ' + paused[0] : 'Pause on ' + host;
 
-    $('ytMode').checked = !!settings.ytMode;
-    $('cosmetic').checked = !!settings.cosmetic;
+    $('ytMode').checked = settings.ytMode;
+    $('cosmetic').checked = settings.cosmetic;
+    $('ytMode').disabled = $('cosmetic').disabled = !on;
   }
 
   async function refreshBlocked() {
     if (!tab) { return; }
     try {
-      var text = await chrome.action.getBadgeText({ tabId: tab.id });
-      var n = parseInt(text, 10);
-      $('blocked').textContent = isNaN(n) ? '0' : String(n);
+      var n = parseInt(await chrome.action.getBadgeText({ tabId: tab.id }), 10);
+      blocked = isNaN(n) ? 0 : n;
     } catch (e) {
-      $('blocked').textContent = '0';
+      blocked = 0;
     }
-  }
-
-  async function loadRuleCount() {
-    try {
-      var res = await fetch(chrome.runtime.getURL('rules.json'));
-      var list = await res.json();
-      ruleTotal = list.length;
-    } catch (e) {
-      ruleTotal = 0;
-    }
-  }
-
-  async function loadPauseState() {
-    var rules = await chrome.declarativeNetRequest.getDynamicRules();
-    pausedRuleIds = rules.filter(matchesHost).map(function (r) { return r.id; });
-    return rules;
-  }
-
-  async function applyRuleset() {
-    try {
-      if (settings.shieldEnabled) {
-        await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: ['ad_rules'] });
-      } else {
-        await chrome.declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: ['ad_rules'] });
-      }
-    } catch (e) {}
-  }
-
-  async function togglePower() {
-    settings.shieldEnabled = !settings.shieldEnabled;
-    await chrome.storage.local.set({ shieldEnabled: settings.shieldEnabled });
-    await applyRuleset();
     render();
-    if (isWeb && tab) {
-      await chrome.tabs.reload(tab.id);
-      window.close();
-    }
   }
 
-  async function togglePause() {
-    $('pause').disabled = true;
-    var rules = await chrome.declarativeNetRequest.getDynamicRules();
-    if (pausedRuleIds.length > 0) {
-      await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: pausedRuleIds });
-    } else {
-      var maxId = 1000;
-      rules.forEach(function (r) { if (r.id >= maxId) { maxId = r.id + 1; } });
-      await chrome.declarativeNetRequest.updateDynamicRules({
-        addRules: [{
-          id: maxId,
-          priority: 10,
-          action: { type: 'allowAllRequests' },
-          condition: { requestDomains: [host], resourceTypes: ['main_frame', 'sub_frame'] }
-        }]
-      });
+  // Save a change, apply it to Chrome's rules, then reload the page.
+  // If Chrome refuses, put the old value back so the popup never lies.
+  async function change(patch) {
+    var before = {};
+    Object.keys(patch).forEach(function (k) { before[k] = settings[k]; });
+    Object.assign(settings, patch);
+    showError('');
+    render();
+    try {
+      await chrome.storage.local.set(patch);
+      await AdnanShield.syncRules();
+    } catch (e) {
+      console.error(e);
+      Object.assign(settings, before);
+      await chrome.storage.local.set(before).catch(function () {});
+      render();
+      showError('Chrome did not accept the change. Reload the extension and try again.');
+      return;
     }
-    await chrome.tabs.reload(tab.id);
-    window.close();
+    blocked = 0;
+    $('reload').hidden = true;
+    render();
+    if (isWeb) { reloadPage(); }
+  }
+
+  function reloadPage() {
+    if (!embedded) { chrome.tabs.reload(tab.id); return; }
+    // Let the switch finish moving first; the background reopens the panel afterwards.
+    setTimeout(function () { chrome.runtime.sendMessage({ type: 'reload-with-panel' }); }, 450);
+  }
+
+  // Only run inside a panel that our own background script opened in this tab.
+  async function connectPanel() {
+    var key = 'panel:' + location.hash.slice(1);
+    var saved = await chrome.storage.session.get(key);
+    tab = await chrome.tabs.getCurrent();
+    if (!tab || saved[key] !== tab.id) { return false; }
+    await chrome.storage.session.remove(key);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { parent.postMessage({ adnanClose: true }, '*'); }
+    });
+    new ResizeObserver(function () {
+      parent.postMessage({ adnanHeight: document.body.offsetHeight }, '*');
+    }).observe(document.body);
+    return true;
+  }
+
+  function togglePause() {
+    var paused = pausedHere();
+    change({
+      pausedSites: paused.length
+        ? settings.pausedSites.filter(function (s) { return paused.indexOf(s) === -1; })
+        : settings.pausedSites.concat(host)
+    });
   }
 
   function bindSetting(key) {
     $(key).addEventListener('change', function () {
       var patch = {};
-      patch[key] = $(key).checked;
-      settings[key] = $(key).checked;
+      patch[key] = settings[key] = $(key).checked;
       chrome.storage.local.set(patch);
+      // Hiding page ads applies live. The YouTube skipper needs a fresh page.
+      if (key === 'ytMode' && /(^|\.)youtube\.com$/.test(host)) { $('reload').hidden = false; }
     });
   }
 
-  async function init() {
-    settings = await chrome.storage.local.get(DEFAULTS);
-    await loadRuleCount();
-
-    var tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-    tab = tabs[0];
-    var url = null;
-    try { url = new URL(tab.url); } catch (e) {}
-    isWeb = !!url && (url.protocol === 'http:' || url.protocol === 'https:');
-
-    if (isWeb) {
-      host = url.hostname.replace(/^www\./, '');
-      $('host').textContent = host;
-      await loadPauseState();
-    } else {
-      $('host').textContent = 'Not available on this page';
+  // Displacement map for the glass switch: neutral in the middle, bending at the rim.
+  function buildLens() {
+    var w = 84, h = 56, r = h / 2, rim = 16;
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var ctx = c.getContext('2d');
+    var img = ctx.createImageData(w, h);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var px = x + 0.5, py = y + 0.5;
+        var cx = Math.min(Math.max(px, r), w - r);
+        var dx = px - cx, dy = py - r;
+        var dist = Math.hypot(dx, dy) || 1;
+        var t = Math.min(Math.max((dist - (r - rim)) / rim, 0), 1);
+        var bend = t * t * 127;
+        var i = (y * w + x) * 4;
+        img.data[i] = 128 - (dx / dist) * bend;
+        img.data[i + 1] = 128 - (dy / dist) * bend;
+        img.data[i + 2] = 128;
+        img.data[i + 3] = 255;
+      }
     }
-
-    await applyRuleset();
-    render();
-    refreshBlocked();
-    setInterval(refreshBlocked, 1000);
-
-    $('power').addEventListener('click', togglePower);
-    $('pause').addEventListener('click', togglePause);
-    bindSetting('ytMode');
-    bindSetting('cosmetic');
+    ctx.putImageData(img, 0, 0);
+    $('lensMap').setAttribute('href', c.toDataURL());
   }
 
-  init();
+  async function showRuleCount() {
+    var list = await (await fetch(chrome.runtime.getURL('rules.json'))).json();
+    $('rules').textContent = list.length + ' blocking rules';
+  }
+
+  async function init() {
+    if (embedded) {
+      document.documentElement.classList.add('embedded');
+      if (!await connectPanel()) { document.body.remove(); return; }
+    }
+    buildLens();
+    $('version').textContent = chrome.runtime.getManifest().version;
+    settings = await AdnanShield.loadSettings();
+
+    if (!embedded) { tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0]; }
+    var url = null;
+    try { url = new URL(tab.url); } catch (e) {}
+    isWeb = !!url && /^https?:$/.test(url.protocol);
+    host = isWeb ? url.hostname.replace(/^www\./, '') : '';
+    $('host').textContent = isWeb ? host : 'Browser page';
+
+    $('power').addEventListener('click', function () { change({ shieldEnabled: !settings.shieldEnabled }); });
+    $('pause').addEventListener('click', togglePause);
+    $('reload').addEventListener('click', function () {
+      $('reload').hidden = true;
+      reloadPage();
+    });
+    bindSetting('ytMode');
+    bindSetting('cosmetic');
+
+    await refreshBlocked();
+    setInterval(refreshBlocked, 1000);
+    showRuleCount().catch(console.error);
+  }
+
+  init().catch(function (e) {
+    console.error(e);
+    showError('Adnan Shield could not start. Reload it from chrome://extensions.');
+  });
 })();

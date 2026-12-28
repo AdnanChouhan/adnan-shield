@@ -5,11 +5,14 @@
 
   var AD_KEYS = ['adPlacements', 'adSlots', 'playerAds', 'adBreakHeartbeatParams'];
 
-  // cosmetic.js sets data-adnan-yt="off" on <html> when the YouTube
-  // skipper or the whole shield is turned off in the popup.
+  // cosmetic.js publishes whether the YouTube skipper is off (by its own switch,
+  // the main switch, or a paused site). The attribute arrives a moment after the
+  // page starts, so until then use the value it saved on the previous load.
   function isOff() {
     try {
-      return document.documentElement.getAttribute('data-adnan-yt') === 'off';
+      var live = document.documentElement.getAttribute('data-adnan-yt');
+      if (live) { return live === 'off'; }
+      return localStorage.getItem('adnan-shield-yt-off') === '1';
     } catch (e) {
       return false;
     }

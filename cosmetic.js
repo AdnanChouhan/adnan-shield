@@ -8,7 +8,8 @@
   var AD_MAX_SECONDS = 900;
   var host = location.hostname;
   var isYouTube = /(^|\.)youtube\.com$/.test(host);
-  var DEFAULTS = { shieldEnabled: true, ytMode: true, cosmetic: true };
+  var DEFAULTS = AdnanShield.DEFAULTS;
+  var YT_OFF_KEY = 'adnan-shield-yt-off';
 
   // Everything starts ON so ads never flash; saved settings can turn parts off.
   var state = { cosmetic: true, yt: true };
@@ -96,12 +97,23 @@
   }).observe(document.documentElement, { childList: true });
 
   // ---------- 2. Settings ----------
+  // Tells yt-inject.js (which cannot read extension storage) whether to run.
+  // localStorage lets it know straight away on the next page load.
+  function publishYouTubeState(on) {
+    document.documentElement.setAttribute('data-adnan-yt', on ? 'on' : 'off');
+    try {
+      if (on) { localStorage.removeItem(YT_OFF_KEY); }
+      else { localStorage.setItem(YT_OFF_KEY, '1'); }
+    } catch (e) {}
+  }
+
   function applySettings(s) {
     s = s || DEFAULTS;
-    var on = s.shieldEnabled !== false;
+    var paused = AdnanShield.pausedEntriesFor(host, s.pausedSites).length > 0;
+    var on = s.shieldEnabled !== false && !paused;
     state.cosmetic = on && s.cosmetic !== false;
     state.yt = on && s.ytMode !== false;
-    document.documentElement.setAttribute('data-adnan-yt', state.yt ? 'on' : 'off');
+    if (isYouTube) { publishYouTubeState(state.yt); }
     syncStyle();
   }
 
@@ -109,7 +121,6 @@
     try { chrome.storage.local.get(DEFAULTS, applySettings); } catch (e) {}
   }
 
-  document.documentElement.setAttribute('data-adnan-yt', 'on');
   loadSettings();
   try {
     chrome.storage.onChanged.addListener(function () { loadSettings(); });
